@@ -66,7 +66,7 @@ func paste_copy():
 			if obj.is_in_group("text"):
 				new_obj.text = obj.text
 
-	EditorFuncs.history_manager.create_action("paste", add_objs.bind(new_objs), remove_objs.bind(new_objs), true)
+	EditorFuncs.history_manager.create_action("paste", add_objs.bind(new_objs), erase_objs.bind(new_objs), true)
 	
 	# Select the new items after they are pasted
 	EditorFuncs.selection_manager.perform_objs_selection(new_objs, rect)
