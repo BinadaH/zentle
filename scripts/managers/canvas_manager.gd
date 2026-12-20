@@ -78,12 +78,16 @@ func add_to_canvas(node):
 		set_spatial_grid_pos(node)
 		if !node.has_meta("chunk"):
 			set_chunk_pos(node)
-			
+
+# node gets removed from canvas 
+# but remains saved inside its chunk
 func remove_from_canvas(node):
 	if is_instance_valid(node):
 		clear_spatial_grid_pos(node)
 		EditorData.main.canvas.remove_child(node)
 
+# node gets removed from canvas
+# and from its chunk
 func erase_from_canvas(node):
 	if is_instance_valid(node):
 		EditorFuncs.chunk_manager.remove_node(node)

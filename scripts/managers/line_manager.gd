@@ -226,7 +226,7 @@ func done():
 		if is_scratch && is_scratch.recognized:
 			var rect = is_scratch.bounding_box
 			var lines_to_erase = EditorFuncs.canvas_manager.get_lines_under_rect(rect)
-			EditorFuncs.history_manager.create_action("erase", EditorFuncs.canvas_manager.remove_objs.bind(lines_to_erase), EditorFuncs.canvas_manager.add_objs.bind(lines_to_erase), true, null, lines_to_erase)
+			EditorFuncs.history_manager.create_action("erase", EditorFuncs.canvas_manager.erase_objs.bind(lines_to_erase), EditorFuncs.canvas_manager.add_objs.bind(lines_to_erase), true, null, lines_to_erase)
 			reset_line()
 			return
 		else:
