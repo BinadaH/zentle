@@ -236,7 +236,7 @@ func done():
 		current_line.points = smoothed_points
 		_update_width_curve()
 	
-	EditorFuncs.history_manager.create_action("Create Line", EditorFuncs.canvas_manager.add_to_canvas.bind(current_line), EditorFuncs.canvas_manager.remove_from_canvas.bind(current_line), call_history_do_func, current_line)
+	EditorFuncs.history_manager.create_action("Create Line", EditorFuncs.canvas_manager.add_to_canvas.bind(current_line), EditorFuncs.canvas_manager.erase_from_canvas.bind(current_line), call_history_do_func, current_line)
 	EditorFuncs.canvas_manager.set_spatial_grid_pos(current_line)
 	
 	reset_line()
