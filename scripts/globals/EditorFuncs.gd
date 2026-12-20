@@ -10,6 +10,7 @@ var export_manager: ExportManager
 var ink_spells_manager: InkSpellsManager
 var file_manager: FileManager
 var history_manager: HistoryManager
+var chunk_manager: ChunkManager
 
 var _latex_generator: GenerateLatexImg = null
 var latex_generator: GenerateLatexImg:
@@ -27,6 +28,7 @@ func _init():
 	ink_spells_manager = InkSpellsManager.new()
 	file_manager = FileManager.new()
 	history_manager = HistoryManager.new()
+	chunk_manager = ChunkManager.new()
 	
 func _ready():
 	EditorOptions.connect("theme_changed", canvas_manager.on_theme_change)
@@ -44,6 +46,9 @@ func on_config_loaded():
 	var sq_size = EditorOptions.options[EditorOptions.OPTIONS.SQ_SIZE]
 	line_manager.shape_recognizer.CLOSED_THRESHOLD = sq_size / 2
 	line_manager.shape_recognizer.SNAP_THRESHOLD = sq_size / 2
+	EditorData.camera.connect("has_moved", func(pos):
+		chunk_manager.update()
+	)
 
 func set_ui_manager(manager):
 	ui_manager = manager
@@ -160,6 +165,7 @@ func reset():
 	history_manager.clear()
 	EditorData.camera.reset()
 	file_manager.reset()
+	chunk_manager.reset()
 	EditorData.spatial_grid.clear()
 	
 func begin_handle_open():

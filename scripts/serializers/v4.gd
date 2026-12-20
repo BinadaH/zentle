@@ -51,12 +51,13 @@ func save_col(col: Color):
 	var col_i = EditorColors.color_palette.find(col)
 	if col_i > -1: return {OBJECT_DATA.COLOR_INDEX: col_i}
 	else: return {OBJECT_DATA.COLOR: col}
-
+	
 func serialize_canvas():
 	var data = {
 		"version": CURR_FS_VERSION,
 		"content": []
 	}
+	
 	var line_manager = EditorFuncs.line_manager
 	var children = EditorFuncs.canvas_manager.get_children()
 	for child in children:
@@ -172,5 +173,8 @@ func deserialize_canvas(data: Dictionary):
 				reg.size = obj[OBJECT_DATA.SIZE]
 				
 				return_data.append(reg)
-				
+	
+	for node in return_data:
+		var c_pos = EditorFuncs.chunk_manager.update_node(node)
+	
 	return return_data

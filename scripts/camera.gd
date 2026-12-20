@@ -142,6 +142,7 @@ func reset():
 func move_to(pos):
 	position = pos
 	emit_signal("has_moved", position)
+	
 func zoom_to(val):
 	val = max(min(MAX_CAM_ZOOM, val), MIN_CAM_ZOOM)
 	z_slider.value = val

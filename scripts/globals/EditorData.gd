@@ -30,6 +30,8 @@ var SPATIAL_GRID_SIZE = 100
 var can_use_shortcuts = true
 var quick_tools_opened = false
 
+var chunk_size = 150 * 14  # 100 * sq_size
+
 func main_ready(main: Main):
 	self.main = main
 	

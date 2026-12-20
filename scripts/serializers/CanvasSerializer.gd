@@ -10,3 +10,6 @@ func serialize_canvas():
 
 func deserialize_canvas(_data: Dictionary):
 	pass
+
+func reset():
+	pass

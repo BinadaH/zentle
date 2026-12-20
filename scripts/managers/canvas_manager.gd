@@ -59,7 +59,7 @@ func paste_copy():
 			
 			# Center the pasted item
 			move_obj(new_obj, center_offset)
-			
+			new_obj.remove_meta("chunk")
 			new_objs.append(new_obj)
 			
 			# Copy text if the the item is a text object 
@@ -73,14 +73,24 @@ func paste_copy():
 	EditorTools.set_tool(EditorTools.TOOLS.SELECT)
 
 func add_to_canvas(node):
-	if is_instance_valid(node):
+	if is_instance_valid(node) && !EditorData.main.canvas.is_ancestor_of(node):
 		EditorData.main.canvas.add_child(node)
 		set_spatial_grid_pos(node)
-
+		if !node.has_meta("chunk"):
+			set_chunk_pos(node)
+			
 func remove_from_canvas(node):
 	if is_instance_valid(node):
 		clear_spatial_grid_pos(node)
 		EditorData.main.canvas.remove_child(node)
+
+func erase_from_canvas(node):
+	if is_instance_valid(node):
+		EditorFuncs.chunk_manager.remove_node(node)
+		remove_from_canvas(node)
+func erase_objs(objs):
+	for obj in objs:
+		erase_from_canvas(obj)	
 
 func get_canvas():
 	return EditorData.main.canvas
@@ -128,6 +138,8 @@ func move_obj(obj, rel):
 	elif obj.is_in_group("pdf"):
 		obj.position += rel
 		
+	
+		
 func move_objs(objs, rel):
 	for obj in objs:
 		move_obj(obj, rel)
@@ -168,7 +180,7 @@ func update_eraser():
 									var undo_func = func(l):
 										add_to_canvas(l)
 
-									EditorFuncs.history_manager.create_action("erase", EditorFuncs.canvas_manager.remove_from_canvas.bind(line), undo_func.bind(line), true, null, line)
+									EditorFuncs.history_manager.create_action("erase", EditorFuncs.canvas_manager.erase_from_canvas.bind(line), undo_func.bind(line), true, null, line)
 							else:
 								pass #remove from grid?
 
@@ -244,7 +256,9 @@ func is_rect_over_line2d(line: Line2D, rect : Rect2):
 				return true
 	return false
 
-
+func set_chunk_pos(node):
+	var c_pos = EditorFuncs.chunk_manager.update_node(node)
+	
 func clear_spatial_grid_pos(obj):
 	var curr_cells = obj.get_meta("spatial_grid", [])
 	for cell in curr_cells:

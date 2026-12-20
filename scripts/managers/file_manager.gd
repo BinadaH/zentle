@@ -4,7 +4,7 @@ var curr_path: String = ""
 var file_label: Label
 var animations: AnimationPlayer
 
-const CURR_FS_VERSION = 4
+const CURR_FS_VERSION = 5
 
 var need_to_save = false
 
@@ -12,10 +12,12 @@ var serializers: Dictionary[int, CanvasSerializer] = {
 	1: preload("res://scripts/serializers/v1.gd").new(1),
 	2: preload("res://scripts/serializers/v2.gd").new(2),
 	3: preload("res://scripts/serializers/v3.gd").new(3),
-	4: preload("res://scripts/serializers/v4.gd").new(4)
+	4: preload("res://scripts/serializers/v4.gd").new(4),
+	5: preload("res://scripts/serializers/v5.gd").new(5)
 }
 
 func reset():
+	serializers[CURR_FS_VERSION].reset()
 	set_current_path("")
 	need_to_save = false
 
@@ -114,6 +116,7 @@ func end_open_path(path: String, is_spell: bool = false) -> bool:
 	var seriaizer: CanvasSerializer = serializers.get(fs_version if fs_version is int else 1)
 	if !seriaizer: return false
 	
+	EditorFuncs.reset()
 	var objs = seriaizer.deserialize_canvas(data)
 	
 	if is_spell:
@@ -122,8 +125,7 @@ func end_open_path(path: String, is_spell: bool = false) -> bool:
 		
 		EditorFuncs.ink_spells_manager.curr_loading_spell = objs
 	else:
-		EditorFuncs.reset()
-		EditorFuncs.canvas_manager.add_objs(objs)
+		EditorFuncs.chunk_manager.update()
 		set_to_saved()
 		set_current_path(path)
 	

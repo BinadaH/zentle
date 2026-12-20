@@ -105,6 +105,7 @@ func end_move_scale():
 			EditorFuncs.canvas_manager.move_obj(obj, move_val)
 			EditorFuncs.canvas_manager.rescale_obj(obj, scale, origin)
 			EditorFuncs.canvas_manager.set_spatial_grid_pos(obj)
+			EditorFuncs.canvas_manager.set_chunk_pos(obj)
 	
 		EditorData.draw_ui.queue_redraw()
 		
@@ -117,6 +118,7 @@ func end_move_scale():
 	
 	for obj in objs:
 		EditorFuncs.canvas_manager.set_spatial_grid_pos(obj)
+		EditorFuncs.canvas_manager.set_chunk_pos(obj)
 		if obj && obj.is_in_group("text"):
 			if !(is_equal_approx(obj.scale.x, 1.0) && is_equal_approx(obj.scale.y, 1.0)):
 				obj.curr_font_size *= obj.scale.x
@@ -128,7 +130,7 @@ func end_move_scale():
 			create_rect(o_rect.position, o_rect.end)
 		else:
 			merge(o_rect)
-			
+	
 	EditorData.draw_ui.queue_redraw()
 	last_scale_factor = 1
 	last_move_factor = Vector2.ZERO
