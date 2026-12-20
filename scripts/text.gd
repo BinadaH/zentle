@@ -76,7 +76,7 @@ var latex_blocks = []
 func render(new_text: String):
 	EditorData.can_use_shortcuts = true
 	if new_text == "":
-		EditorFuncs.canvas_manager.remove_from_canvas(self)
+		EditorFuncs.canvas_manager.erase_from_canvas(self)
 		queue_free()
 		return
 	

@@ -89,7 +89,7 @@ func handle_mouse_button(event: InputEventMouseButton):
 						new_t.curr_color = EditorData.current_color
 						new_t.modulate = new_t.curr_color
 						
-						EditorFuncs.history_manager.create_action("create_text", EditorFuncs.canvas_manager.add_to_canvas.bind(new_t), EditorFuncs.canvas_manager.remove_from_canvas.bind(new_t), true, new_t)
+						EditorFuncs.history_manager.create_action("create_text", EditorFuncs.canvas_manager.add_to_canvas.bind(new_t), EditorFuncs.canvas_manager.erase_from_canvas.bind(new_t), true, new_t)
 						new_t.edit_text()
 						
 			elif EditorTools.is_current(EditorTools.TOOLS.ERASER):
